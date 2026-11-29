@@ -1,0 +1,34 @@
+{
+  "name": "playwright-bdd-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript BDD UI test automation framework (playwright-bdd, Gherkin) for Sauce Demo",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "bddgen": "bddgen",
+    "test": "bddgen && playwright test",
+    "test:smoke": "bddgen && playwright test --grep @smoke",
+    "test:login": "bddgen && playwright test --grep @login",
+    "test:headed": "bddgen && playwright test --headed --workers=1",
+    "test:parallel": "bddgen && playwright test --workers=4",
+    "test:ui": "bddgen && playwright test --ui",
+    "test:debug": "bddgen && playwright test --debug",
+    "test:dry": "bddgen && playwright test --list",
+    "report": "playwright show-report reports/html",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.20.7",
+    "eslint": "10.16.0",
+    "eslint-plugin-playwright": "2.12.2",
+    "playwright-bdd": "9.2.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}
